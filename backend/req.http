@@ -1,0 +1,107 @@
+###register for user1
+POST http://localhost:5000/user-api/users
+Content-Type: application/json
+
+{
+  "firstName":"user1",
+  "lastName":"lastName1",
+  "Mob_num":"1234567890",
+  "email":"user1@gmail.com",
+  "password":"user1",
+  "profileImageUrl":""
+  
+}
+
+###register for user2
+POST http://localhost:5000/user-api/users
+Content-Type: application/json
+
+{
+  "firstName":"user2",
+  "lastName":"lastName2",
+  "Mob_num":"1234567890",
+  "email":"user2@gmail.com",
+  "password":"user2",
+  "profileImageUrl":""
+  
+}
+
+###user login
+POST http://localhost:5000/user-api/login
+Content-type: application/json
+
+{
+  "email":"user1@gmail.com",
+  "password":"user1"
+}
+
+###user logout
+GET http://localhost:5000/user-api/logout
+
+
+###get user details
+GET http://localhost:5000/user-api/user
+
+###update password
+PUT http://localhost:5000/user-api/password
+Content-Type: application/json
+
+{
+  "currentPassword":"user1",
+  "newPassword":"newPasswordUser1"
+}
+
+###
+PUT http://localhost:5000/user-api/password
+Content-Type: application/json
+
+{
+  "currentPassword":"newPasswordUser1",
+  "newPassword":"user1"
+}
+
+###soft delete / deactivate
+PUT http://localhost:5000/user-api/deactivate
+Content-Type: application/json
+
+{
+  "password":"user2",
+  "isUserActive":false
+}
+
+
+###add income
+POST http://localhost:5000/income-api/income
+Content-Type: application/json
+
+{
+  "income":150000
+}
+
+###add expense
+POST http://localhost:5000/expense-api/add-expense
+Content-Type: application/json
+
+{
+  "expense":1000,
+  "expenseCategory":"grocery"
+}
+
+###
+POST http://localhost:5000/expense-api/add-expense
+Content-Type: application/json
+
+{
+  "expense":2000,
+  "exepenseCategory":"food"
+}
+
+###get expense
+GET http://localhost:5000/expense-api/get-expense
+
+###delete expense
+DELETE http://localhost:5000/exppense-api/delete-expense
+
+
+### get savings
+GET http://localhost:5000/savings-api/get-savings
